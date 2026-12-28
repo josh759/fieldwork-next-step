@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
+const nodes={},element=k=>nodes[k]??={setAttribute(){},insertAdjacentHTML(){},focus(){},classList:{remove(){},add(){}}}
+const ctx={document:{querySelector:element,querySelectorAll:()=>[]}}
+const run=src=>vm.runInNewContext(src,ctx)
+run(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0])
+const click=k=>element('#'+k).onclick()
+assert.equal(element('#due').textContent,'Due today (2)')
+click('act');assert.match(element('#draft').value,/Iris/)
+click('act');assert.equal(element('#due').textContent,'Due today (1)')
+click('edit');click('cancel');assert.ok(run('state[0].done'))
+run('selected=1;draw()');click('act');assert.match(element('#history').innerHTML,/Mar 23/)
+click('due');click('act');assert.ok(element('#act').disabled)
+element('#draft').value='Could we meet Friday?';element('#draft').oninput();assert.ok(!element('#act').disabled)
+click('act');click('due');assert.ok(element('#panel').hidden)
+click('all');click('act');assert.equal(element('#due').textContent,'Due today (1)')
+console.log('Passed simulation of all three flows, undo, edit, cancellation, validation and empty state.')
