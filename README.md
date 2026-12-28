@@ -1,6 +1,6 @@
 # Fieldwork • After applying
 
-[Open the live prototype](https://fieldwork-next-step.joshuasekyerecobblah.chatgpt.site)
+[Open the live prototype](https://josh759.github.io/fieldwork-next-step/)
 
 ## Run locally
  Open `index.html` directly in a browser. No installation, account, network, or API key is needed. Run `node test.cjs` for a simulated interaction test with a minimal DOM stub.
